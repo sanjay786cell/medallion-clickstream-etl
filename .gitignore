@@ -1,0 +1,36 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv
+env/
+venv/
+
+# Jupyter notebooks checkpoints
+.ipynb_checkpoints/
+
+# Logs
+logs/
+*.log
+
+# Airflow artefacts
+airflow.cfg
+airflow.db
+airflow_logs/
+airflow_home/
+airflow_
+
+# BigQuery / GCP credentials
+service_account.json
+
+# Environment files
+.env
+
+# Data files (sample data)
+data/*.csv
+data/*.parquet
+
+# Docker artefacts
+*.pid
