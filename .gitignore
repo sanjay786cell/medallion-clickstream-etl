@@ -4,33 +4,38 @@ __pycache__/
 *$py.class
 
 # Virtual environments
-.venv
+.venv/
 env/
 venv/
 
-# Jupyter notebooks checkpoints
-.ipynb_checkpoints/
+# IDE and Editor configs
+.claude/
+.gemini/
+.idea/
+.vscode/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.swp
 
-# Logs
+# Logs and PID files
 logs/
 *.log
+*.pid
+airflow/logs/
+airflow/standalone_admin_password.txt
 
-# Airflow artefacts
-airflow.cfg
-airflow.db
-airflow_logs/
-airflow_home/
-airflow_
+# Airflow local DB (metastore)
+airflow/*.db
+airflow/*.cfg
 
-# BigQuery / GCP credentials
+# Google Cloud Credentials (never commit keys!)
 service_account.json
 
-# Environment files
+# Local Environment variables
 .env
 
-# Data files (sample data)
-data/*.csv
-data/*.parquet
-
-# Docker artefacts
-*.pid
+# Data Files & Lakehouse Lake Zones (ignore raw data & parquet partitions)
+data/raw/*.json
+data/lake/

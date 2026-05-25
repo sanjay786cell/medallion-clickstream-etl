@@ -1,23 +1,32 @@
-.PHONY: install init-airflow run-airflow run-spark
+.PHONY: build up down restart logs ps clean shell-airflow shell-db test-data
 
-install:
-	pip install -r requirements.txt
+build:
+	docker compose build
 
-init-airflow:
-	airflow db init
-	airflow users create \
-		--username admin \
-		--firstname Admin \
-		--lastname User \
-		--role Admin \
-		--email admin@example.com \
-		--password admin
+up:
+	docker compose up -d
 
-run-airflow:
-	# Run webserver and scheduler in the background (use separate terminals in practice)
-	airflow webserver -p 8080 &
-	airflow scheduler &
+down:
+	docker compose down
 
-run-spark:
-	# Pass GCP variables via env or .env file
-	spark-submit spark/jobs/process_data.py $(GCP_PROJECT_ID) $(GCP_DATASET)
+restart:
+	docker compose restart
+
+logs:
+	docker compose logs -f
+
+ps:
+	docker compose ps
+
+shell-airflow:
+	docker compose exec airflow-spark bash
+
+shell-db:
+	docker compose exec postgres psql -U postgres -d warehouse
+
+test-data:
+	python3 spark/jobs/generator.py --days 3 --sessions 100
+
+clean:
+	docker compose down -v
+	rm -rf data/raw/*.json data/lake/bronze/* data/lake/silver/* data/lake/gold/* spark/jobs/__pycache__ dashboard/__pycache__ airflow/dags/__pycache__
